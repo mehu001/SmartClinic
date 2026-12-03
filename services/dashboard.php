@@ -48,6 +48,11 @@ if (empty($_SESSION['csrf_token'])) {
 
     <h3>Doctor Dashboard</h3>
     <p>View your assigned appointments.</p>
+    <p>
+    <a href="doctor_dashboard.php">
+        View Assigned Appointments
+    </a>
+</p>
 
 <?php elseif ($_SESSION['role'] === 'admin'): ?>
 
