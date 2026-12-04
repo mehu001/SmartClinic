@@ -79,47 +79,246 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>SmartClinic Registration</title>
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | SmartClinic</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
 </head>
-<body>
 
-<h1>SmartClinic</h1>
-<h2>Patient Registration</h2>
+<body class="login-page registration-page">
 
-<p role="status">
-    <?= htmlspecialchars($message, ENT_QUOTES, 'UTF-8') ?>
-</p>
+<div class="login-layout">
 
-<form method="POST">
+    <section class="login-brand">
 
-    <input type="hidden" name="csrf_token"
-        value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+        <div class="brand-logo">
+            <span class="medical-logo">+</span>
+            <span>SmartClinic</span>
+        </div>
 
-    <label for="name">Full Name:</label><br>
-    <input type="text" id="name"
-        name="full_name" maxlength="100" required>
-    <br><br>
+        <div class="brand-content">
 
-    <label for="email">Email:</label><br>
-    <input type="email" id="email"
-        name="email" maxlength="150" required>
-    <br><br>
+            <span class="brand-tag">
+                DIGITAL HEALTHCARE
+            </span>
 
-    <label for="password">Password:</label><br>
-    <input type="password" id="password"
-        name="password" minlength="8"
-        autocomplete="new-password" required>
-    <br><br>
+            <h1>Your journey to<br>better health.</h1>
 
-    <label for="confirm">Confirm Password:</label><br>
-    <input type="password" id="confirm"
-        name="confirm_password"
-        autocomplete="new-password" required>
-    <br><br>
+            <p>
+                Create your SmartClinic account and
+                manage your healthcare appointments
+                with ease.
+            </p>
 
-    <button type="submit">Register</button>
+            <div class="brand-features">
 
-</form>
+                <div>
+                    <span>✓</span>
+                    Quick and easy registration
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    Convenient appointment booking
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    Personal appointment history
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    Manage your appointments online
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer class="brand-footer">
+            &copy; 2026 SmartClinic.
+            All rights reserved.
+        </footer>
+
+    </section>
+
+    <main class="login-panel">
+
+        <div class="login-card registration-card">
+
+            <div class="login-icon">+</div>
+
+            <span class="login-tag">
+                PATIENT REGISTRATION
+            </span>
+
+            <h2>Create your account</h2>
+
+            <p class="login-subtitle">
+                Enter your details to get started.
+            </p>
+
+            <?php if (!empty($message)): ?>
+
+                <div class="login-message" role="status">
+
+                    <?= htmlspecialchars(
+                        $message,
+                        ENT_QUOTES,
+                        'UTF-8'
+                    ) ?>
+
+                </div>
+
+            <?php endif; ?>
+
+            <form method="POST" class="login-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full name
+                    </label>
+
+                    <input type="text"
+                           id="name"
+                           name="full_name"
+                           placeholder="Enter your full name"
+                           autocomplete="name"
+                           maxlength="100"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="name@example.com"
+                           autocomplete="email"
+                           maxlength="150"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Create a password"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                aria-controls="password"
+                                aria-pressed="false"
+                                onclick="togglePassword('password', this)">
+                            Show
+                        </button>
+
+                    </div>
+
+                    <small class="password-hint">
+                        Use at least 8 characters.
+                    </small>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="confirm">
+                        Confirm password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               id="confirm"
+                               name="confirm_password"
+                               placeholder="Repeat your password"
+                               autocomplete="new-password"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                aria-controls="confirm"
+                                aria-pressed="false"
+                                onclick="togglePassword('confirm', this)">
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="login-button">
+                    Create account
+                </button>
+
+            </form>
+
+            <div class="login-divider"></div>
+
+            <p class="register-text">
+                Already have an account?
+            </p>
+
+            <a href="login.php"
+               class="register-button">
+                Sign in to SmartClinic
+            </a>
+
+            <p class="security-text">
+                Your privacy matters to us.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+function togglePassword(id, button) {
+
+    const field = document.getElementById(id);
+
+    const hidden = field.type === "password";
+
+    field.type = hidden ? "text" : "password";
+
+    button.textContent = hidden ? "Hide" : "Show";
+
+    button.setAttribute("aria-pressed", String(hidden));
+
+}
+
+</script>
 
 </body>
 </html>
