@@ -241,6 +241,25 @@ body {
         grid-template-columns: 1fr;
     }
 }
+.doctor-header form[action="logout.php"] {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: auto !important;
+    flex: 0 0 auto;
+}
+
+.doctor-header form[action="logout.php"] button {
+    background: rgba(255,255,255,0.12) !important;
+    color: white !important;
+    padding: 12px 24px !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    white-space: nowrap;
+}
 </style>
 </head>
 

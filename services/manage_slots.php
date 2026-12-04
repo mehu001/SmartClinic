@@ -436,7 +436,24 @@ body {
         grid-template-columns: 1fr;
     }
 }
+.slot-sidebar form[action="logout.php"] {
+    background: transparent !important;
+    padding: 0 !important;
+    margin: 15px 0 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    width: 100% !important;
+}
 
+.slot-sidebar form[action="logout.php"] button {
+    background: rgba(255,255,255,0.12) !important;
+    color: white !important;
+    padding: 12px !important;
+    border: 1px solid rgba(255,255,255,0.2) !important;
+    border-radius: 8px;
+    width: 100%;
+    font-weight: 600 !important;
+}
 </style>
 </head>
 
