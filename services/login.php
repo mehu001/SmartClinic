@@ -67,41 +67,185 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>SmartClinic Login</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Sign In | SmartClinic</title>
+
+    <link rel="stylesheet"
+          href="../assets/css/style.css">
 </head>
-<body>
 
-<h1>SmartClinic</h1>
-<h2>Login</h2>
+<body class="login-page">
 
-<p role="status">
-    <?= htmlspecialchars($message) ?>
-</p>
+<div class="login-layout">
 
-<form method="POST">
+    <section class="login-brand">
 
-    <input type="hidden" name="csrf_token"
-        value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+        <div class="brand-logo">
+            <span class="medical-logo">+</span>
+            <span>SmartClinic</span>
+        </div>
 
-    <label for="email">Email:</label><br>
-    <input type="email" id="email"
-        name="email" required>
-    <br><br>
+        <div class="brand-content">
 
-    <label for="password">Password:</label><br>
-    <input type="password" id="password"
-        name="password"
-        autocomplete="current-password" required>
-    <br><br>
+            <span class="brand-tag">
+                DIGITAL HEALTHCARE
+            </span>
 
-    <button type="submit">Login</button>
+            <h1>Better care<br>starts here.</h1>
 
-</form>
+            <p>
+                Your health, your time.
+                Manage your healthcare appointments
+                in one convenient place.
+            </p>
 
-<p>
-    Don't have an account?
-    <a href="register.php">Register here</a>
-</p>
+            <div class="brand-features">
+
+                <div>
+                    <span>✓</span>
+                    Easy appointment booking
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    Access to healthcare professionals
+                </div>
+
+                <div>
+                    <span>✓</span>
+                    Personal appointment management
+                </div>
+
+            </div>
+
+        </div>
+
+        <footer class="brand-footer">
+            &copy; 2026 SmartClinic.
+            All rights reserved.
+        </footer>
+
+    </section>
+
+    <main class="login-panel">
+
+        <div class="login-card">
+
+            <div class="login-icon">+</div>
+
+            <span class="login-tag">
+                SMARTCLINIC PORTAL
+            </span>
+
+            <h2>Welcome back</h2>
+
+            <p class="login-subtitle">
+                Sign in to manage your appointments.
+            </p>
+
+            <?php if (!empty($message)): ?>
+
+                <div class="login-message" role="status">
+                    <?= htmlspecialchars($message) ?>
+                </div>
+
+            <?php endif; ?>
+
+            <form method="POST" class="login-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="<?= htmlspecialchars($_SESSION['csrf_token']) ?>">
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email address
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="name@example.com"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+                <div class="form-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                class="password-toggle"
+                                id="passwordToggle"
+                                aria-controls="password"
+                                aria-pressed="false"
+                                onclick="togglePassword()">
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="login-button">
+                    Sign in
+                </button>
+
+            </form>
+
+            <div class="login-divider"></div>
+
+            <p class="register-text">
+                New to SmartClinic?
+            </p>
+
+            <a href="register.php"
+               class="register-button">
+                Create an account
+            </a>
+
+            <p class="security-text">
+                Your privacy matters to us.
+            </p>
+
+        </div>
+
+    </main>
+
+</div>
+
+<script>
+
+function togglePassword() {
+
+    const password = document.getElementById("password");
+    const button = document.getElementById("passwordToggle");
+
+    const hidden = password.type === "password";
+
+    password.type = hidden ? "text" : "password";
+    button.textContent = hidden ? "Hide" : "Show";
+    button.setAttribute("aria-pressed", String(hidden));
+
+}
+
+</script>
 
 </body>
 </html>
