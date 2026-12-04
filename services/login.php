@@ -53,7 +53,13 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $_SESSION['csrf_token'] =
                 bin2hex(random_bytes(32));
 
-            header("Location: dashboard.php");
+            if ($user['role'] === 'admin') {
+    header("Location: admin_dashboard.php");
+} elseif ($user['role'] === 'doctor') {
+    header("Location: doctor_dashboard.php");
+} else {
+    header("Location: dashboard.php");
+}
             exit;
 
         } else {
