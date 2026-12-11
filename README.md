@@ -14,8 +14,8 @@ to manage clinic appointments through separate dashboards.
 | Name | Role |
 |---|---|
 | Mehedi Hasan | Project Management and Backend Development |
-| Shazid Zaman | Frontend Development and UI/UX |
-| Zunayed Molla | Admin Development and Quality Assurance |
+| Md Shazid Zaman | Admin Development and Quality Assurance |
+| Zunayed Mollah | Frontend Development and UI/UX |
 
 ## Main Features
 
